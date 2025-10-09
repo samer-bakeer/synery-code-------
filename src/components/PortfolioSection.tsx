@@ -33,11 +33,11 @@ export function PortfolioSection({ onBack }: PortfolioSectionProps) {
   const projects: Project[] = [
     {
       id: '1',
-      title: 'EcoShop - E-commerce Platform',
-      description: 'A modern e-commerce platform with advanced filtering, payment integration, and inventory management.',
-      category: 'ecommerce',
-      technologies: ['React', 'Node.js', 'MongoDB', 'Stripe', 'AWS'],
-      image: 'https://images.unsplash.com/photo-1651129525259-a283dc1a66a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBlY29tbWVyY2UlMjB3ZWJzaXRlJTIwZGFzaGJvYXJkfGVufDF8fHx8MTc1OTY2NTg4MHww&ixlib=rb-4.1.0&q=80&w=1080',
+      title: 'PartTec',
+      description: 'partTec app simplifies finding, verifying, and comparing car parts efficiently and securely.',
+      category: 'mobile',
+      technologies: ['Flutter', 'Node.js', 'MongoDB', 'Dart'],
+      image: 'https://i.ibb.co/PvK2t7n7/Shared-Screenshot.jpg',
       liveDemo: 'https://example.com',
       sourceCode: 'https://github.com',
       featured: true
@@ -54,7 +54,7 @@ export function PortfolioSection({ onBack }: PortfolioSectionProps) {
     },
     {
       id: '3',
-      title: 'Corporate Dashboard',
+      title: '',
       description: 'Analytics dashboard for enterprise clients with real-time data visualization and reporting.',
       category: 'web',
       technologies: ['Vue.js', 'D3.js', 'Python', 'PostgreSQL'],
@@ -113,7 +113,7 @@ export function PortfolioSection({ onBack }: PortfolioSectionProps) {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
-      {/* Header */}
+
       <div className="bg-gradient-to-r from-[#0A1A2F] to-[#6EC1E4] text-white">
         <div className="container mx-auto px-4 py-8">
           <motion.div
@@ -140,7 +140,6 @@ export function PortfolioSection({ onBack }: PortfolioSectionProps) {
             </div>
           </motion.div>
 
-          {/* Category Filter */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -171,7 +170,7 @@ export function PortfolioSection({ onBack }: PortfolioSectionProps) {
         </div>
       </div>
 
-      {/* Projects Grid */}
+
       <div className="container mx-auto px-4 py-12">
         <AnimatePresence mode="wait">
           <motion.div
@@ -291,7 +290,7 @@ export function PortfolioSection({ onBack }: PortfolioSectionProps) {
           </motion.div>
         )}
 
-        {/* Call to Action */}
+
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
