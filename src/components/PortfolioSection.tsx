@@ -46,7 +46,7 @@ export function PortfolioSection({ onBack }: PortfolioSectionProps) {
       id: '2',
       title: 'HealthTracker Mobile App',
       description: 'Cross-platform mobile application for health monitoring with real-time data synchronization.',
-      category: 'mobile',
+      category: 'web',
       technologies: ['React Native', 'Firebase', 'Redux', 'TypeScript'],
       image: 'https://images.unsplash.com/photo-1633613287441-3f72304088ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2JpbGUlMjBhcHAlMjBoZWFsdGglMjBmaXRuZXNzJTIwdHJhY2tlcnxlbnwxfHx8fDE3NTk2NjU4ODN8MA&ixlib=rb-4.1.0&q=80&w=1080',
       liveDemo: 'https://example.com',
@@ -54,13 +54,13 @@ export function PortfolioSection({ onBack }: PortfolioSectionProps) {
     },
     {
       id: '3',
-      title: '',
-      description: 'Analytics dashboard for enterprise clients with real-time data visualization and reporting.',
+      title: 'Watches Website',
+      description: 'A responsive watches website built with HTML, CSS, and JavaScript — mobile-first, animated, and compatible with all devices.',
       category: 'web',
-      technologies: ['Vue.js', 'D3.js', 'Python', 'PostgreSQL'],
-      image: 'https://images.unsplash.com/photo-1629963918958-1b62cfe3fe92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb3Jwb3JhdGUlMjBhbmFseXRpY3MlMjBkYXNoYm9hcmQlMjBjb21wdXRlcnxlbnwxfHx8fDE3NTk2NjU4ODZ8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      technologies: ['HTML', 'CSS', 'Javascript'],
+      image: 'https://i.ibb.co/67CvLQZv/preview.png',
       liveDemo: 'https://example.com',
-      sourceCode: 'https://github.com',
+      sourceCode: 'https://github.com/samer-bakeer/responsive-watches-website',
       featured: false
     },
     {
