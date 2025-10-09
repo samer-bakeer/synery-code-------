@@ -39,7 +39,7 @@ export function PortfolioSection({ onBack }: PortfolioSectionProps) {
       technologies: ['Flutter', 'Node.js', 'MongoDB', 'Dart'],
       image: 'https://i.ibb.co/PvK2t7n7/Shared-Screenshot.jpg',
       liveDemo: 'https://example.com',
-      sourceCode: 'https://github.com',
+      sourceCode: 'https://github.com/Mo963syr/PartTec',
       featured: true
     },
     {
