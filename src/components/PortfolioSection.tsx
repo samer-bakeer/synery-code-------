@@ -65,11 +65,11 @@ export function PortfolioSection({ onBack }: PortfolioSectionProps) {
     },
     {
       id: '4',
-      title: 'Restaurant Brand Identity',
-      description: 'Complete brand identity design including logo, menu design, and digital presence.',
-      category: 'design',
-      technologies: ['Figma', 'Adobe Illustrator', 'Photoshop'],
-      image: 'https://images.unsplash.com/photo-1557499305-bd68d0ad468d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxyZXN0YXVyYW50JTIwYnJhbmQlMjBkZXNpZ24lMjBpZGVudGl0eSUyMG1lbnV8ZW58MXx8fHwxNzU5NjY1ODkwfDA&ixlib=rb-4.1.0&q=80&w=1080',
+      title: 'Portfolio Gallery Website',
+      description: 'This website is a portfolio gallery showcasing your articles, games, and creative projects in one place',
+      category: 'web',
+      technologies: ['HTML', 'CSS'],
+      image: 'https://i.ibb.co/mrMzqRDF/C-Users-HP-Desktop-dddd-front-end-temp3-index1-html-3.png',
       featured: false
     },
     {
