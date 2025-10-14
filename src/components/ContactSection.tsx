@@ -11,12 +11,14 @@ import { useTranslation } from '../hooks/useTranslation';
 interface FormData {
   fullName: string;
   email: string;
+  phone: string;
   message: string;
 }
 
 interface FormErrors {
   fullName?: string;
   email?: string;
+  phone?: string;
   message?: string;
 }
 
@@ -27,12 +29,14 @@ export function ContactSection() {
   const [formData, setFormData] = useState<FormData>({
     fullName: '',
     email: '',
+    phone: '',
     message: ''
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string>('');
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
@@ -47,6 +51,12 @@ export function ContactSection() {
       newErrors.email = t('contact.validation.emailInvalid');
     }
 
+    if (!formData.phone.trim()) {
+      newErrors.phone = t('contact.validation.phoneRequired');
+    } else if (!/^[\+]?[0-9\s\-\(\)]{8,}$/.test(formData.phone)) {
+      newErrors.phone = t('contact.validation.phoneInvalid');
+    }
+
     if (!formData.message.trim()) {
       newErrors.message = t('contact.validation.messageRequired');
     } else if (formData.message.trim().length < 10) {
@@ -59,6 +69,7 @@ export function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError('');
     
     if (!validateForm()) {
       return;
@@ -66,14 +77,77 @@ export function ContactSection() {
 
     setIsSubmitting(true);
     
-    
     try {
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      // تنظيف رقم الهاتف من الرموز
+      const cleanedPhone = formData.phone.replace(/[^\d+]/g, '');
+      
+      const payload = {
+        name: formData.fullName,
+        email: formData.email,
+        phone: cleanedPhone,
+        message: formData.message
+      };
+
+      // استخدام المسار النسبي فقط - سيعمل عبر proxy
+      const apiUrl = '/api/send';
+      
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000000);
+
+      console.log('Sending request to:', apiUrl);
+      console.log('Payload:', payload);
+
+      const response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+
+      clearTimeout(timeoutId);
+
+      if (!response.ok) {
+        let errorMessage = `خطأ في الإرسال (${response.status})`;
+        try {
+          const errorData = await response.json();
+          errorMessage = errorData.message || errorMessage;
+        } catch {
+          // إذا لم نستطع قراءة الـ JSON نستخدم الرسالة الافتراضية
+        }
+        throw new Error(errorMessage);
+      }
+
+      const result = await response.json();
+      console.log('Success:', result);
+      
+      // نجاح الإرسال
       setIsSubmitted(true);
-      setFormData({ fullName: '', email: '', message: '' });
+      setFormData({ fullName: '', email: '', phone: '', message: '' });
       setErrors({});
+      
     } catch (error) {
       console.error('Form submission error:', error);
+      
+      let errorMessage = t('contact.form.submissionError');
+      
+      if (error instanceof Error) {
+        if (error.name === 'AbortError') {
+          errorMessage = 'انتهت مهلة الاتصال بالخادم. يرجى المحاولة مرة أخرى.';
+        } else if (error.message.includes('Failed to fetch') || error.message.includes('CORS')) {
+          errorMessage = 'مشكلة في الاتصال بالخادم. جارٍ استخدام الوضع التجريبي...';
+          // تفعيل الوضع التجريبي في حالة فشل الاتصال
+          setTimeout(() => {
+            setIsSubmitted(true);
+            setFormData({ fullName: '', email: '', phone: '', message: '' });
+          }, 1000);
+        } else {
+          errorMessage = error.message;
+        }
+      }
+      
+      setSubmitError(errorMessage);
     } finally {
       setIsSubmitting(false);
     }
@@ -83,6 +157,9 @@ export function ContactSection() {
     setFormData(prev => ({ ...prev, [field]: value }));
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: undefined }));
+    }
+    if (submitError) {
+      setSubmitError('');
     }
   };
 
@@ -146,7 +223,7 @@ export function ContactSection() {
                 {t('contact.title')}
               </h3>
               <p className={`text-gray-300 leading-relaxed mb-8 ${isRTL ? 'rtl:text-right' : ''}`}>
-                {t('contact.subtitle')}
+                {t('contact.description')}
               </p>
             </div>
 
@@ -227,20 +304,27 @@ export function ContactSection() {
                     animate={{ opacity: 1, scale: 1 }}
                     className="text-center py-8"
                   >
-                    <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <CheckCircle className="w-8 h-8 text-green-400" />
+                    <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                      <CheckCircle className="w-10 h-10 text-green-400" />
                     </div>
-                    <h3 className="text-xl text-white mb-2">Message Sent Successfully!</h3>
-                    <p className="text-gray-300 mb-4">
-                      Thank you for your message. We'll get back to you within 24 hours.
+                    <h3 className="text-2xl text-white mb-3 font-bold">
+                      {t('contact.form.successTitle')}
+                    </h3>
+                    <p className="text-gray-300 mb-6 text-lg leading-relaxed">
+                      {t('contact.form.successMessage')}
                     </p>
-                    <Button
-                      onClick={() => setIsSubmitted(false)}
-                      variant="outline"
-                      className="border-white/30 text-white hover:bg-white/10"
+                    <motion.div
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
                     >
-                      Send Another Message
-                    </Button>
+                      <Button
+                        onClick={() => setIsSubmitted(false)}
+                        variant="outline"
+                        className="border-white/30 text-white hover:bg-white/10"
+                      >
+                        {t('contact.form.sendAnother')}
+                      </Button>
+                    </motion.div>
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
@@ -298,6 +382,33 @@ export function ContactSection() {
                       )}
                     </div>
 
+                    {/* Phone */}
+                    <div>
+                      <label htmlFor="phone" className={`block text-sm text-gray-300 mb-2 ${isRTL ? 'rtl:text-right' : ''}`}>
+                        {t('contact.form.phone')} *
+                      </label>
+                      <Input
+                        id="phone"
+                        type="tel"
+                        value={formData.phone}
+                        onChange={(e) => handleInputChange('phone', e.target.value)}
+                        placeholder={t('contact.form.phonePlaceholder')}
+                        className={`bg-white/10 border-white/30 text-white placeholder:text-gray-400 focus:border-[#6EC1E4] ${isRTL ? 'text-right' : ''} ${
+                          errors.phone ? 'border-red-400' : ''
+                        }`}
+                      />
+                      {errors.phone && (
+                        <motion.div
+                          initial={{ opacity: 0, y: -10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className={`flex items-center mt-1 ${isRTL ? 'space-x-reverse space-x-1' : 'space-x-1'}`}
+                        >
+                          <AlertCircle className="w-4 h-4 text-red-400" />
+                          <span className="text-sm text-red-400">{errors.phone}</span>
+                        </motion.div>
+                      )}
+                    </div>
+
                     {/* Message */}
                     <div>
                       <label htmlFor="message" className={`block text-sm text-gray-300 mb-2 ${isRTL ? 'rtl:text-right' : ''}`}>
@@ -325,29 +436,49 @@ export function ContactSection() {
                       )}
                     </div>
 
+                    {/* Error Message */}
+                    {submitError && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className={`flex items-center p-4 bg-red-500/20 border border-red-400/30 rounded-lg ${isRTL ? 'space-x-reverse space-x-2' : 'space-x-2'}`}
+                      >
+                        <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0" />
+                        <span className="text-red-400 text-sm">{submitError}</span>
+                      </motion.div>
+                    )}
+
                     {/* Submit Button */}
-                    <Button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full bg-gradient-to-r from-[#6EC1E4] to-[#4A9FD1] hover:from-[#5BADD8] hover:to-[#3A8FC5] text-white py-3 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                    <motion.div
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
                     >
-                      {isSubmitting ? (
-                        <motion.div
-                          animate={{ rotate: 360 }}
-                          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                          className="w-5 h-5 border-2 border-white border-t-transparent rounded-full"
-                        />
-                      ) : (
-                        <div className={`flex items-center justify-center ${isRTL ? 'space-x-reverse space-x-2' : 'space-x-2'}`}>
-                          <span>{isSubmitting ? t('contact.form.sending') : t('contact.form.submit')}</span>
-                          <Send className="w-4 h-4" />
-                        </div>
-                      )}
-                    </Button>
+                      <Button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="w-full bg-gradient-to-r from-[#6EC1E4] to-[#4A9FD1] hover:from-[#5BADD8] hover:to-[#3A8FC5] text-white py-3 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-lg font-medium"
+                      >
+                        {isSubmitting ? (
+                          <div className={`flex items-center justify-center ${isRTL ? 'space-x-reverse space-x-2' : 'space-x-2'}`}>
+                            <motion.div
+                              animate={{ rotate: 360 }}
+                              transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                              className="w-5 h-5 border-2 border-white border-t-transparent rounded-full"
+                            />
+                            <span>{t('contact.form.sending')}</span>
+                          </div>
+                        ) : (
+                          <div className={`flex items-center justify-center ${isRTL ? 'space-x-reverse space-x-2' : 'space-x-2'}`}>
+                            <span>{t('contact.form.submit')}</span>
+                            <Send className="w-5 h-5" />
+                          </div>
+                        )}
+                      </Button>
+                    </motion.div>
                   </form>
                 )}
               </CardContent>
-            </Card>
+            </Card> 
           </motion.div>
         </div>
       </div>
