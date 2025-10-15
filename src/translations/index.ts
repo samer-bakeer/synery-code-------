@@ -1,6 +1,5 @@
 export const translations = {
   en: {
-
     nav: {
       home: 'Home',
       services: 'Services',
@@ -22,7 +21,6 @@ export const translations = {
       ctaSecondary: 'View Our Work',
     },
     
-
     services: {
       title: 'Our Services',
       subtitle: 'Comprehensive digital solutions tailored to your business needs',
@@ -40,7 +38,6 @@ export const translations = {
       },
     },
     
-
     about: {
       title: 'Why Choose Us',
       subtitle: 'Your Trusted Technology Partner',
@@ -107,6 +104,8 @@ export const translations = {
         fullNamePlaceholder: 'Your full name',
         email: 'Email Address',
         emailPlaceholder: 'your.email@example.com',
+        phone: 'Phone Number',
+        phonePlaceholder: 'Enter your phone number',
         message: 'Message/Request',
         messagePlaceholder: 'Tell us about your project...',
         submit: 'Send Request',
@@ -117,7 +116,7 @@ export const translations = {
       },
       info: {
         email: 'info@synerycode.com',
-        phone: '+1 (555) 123-4567',
+        phone: '+963 955 009595',
         address: 'Remote Team',
         emailLabel: 'Email',
         phoneLabel: 'Phone',
@@ -130,6 +129,8 @@ export const translations = {
         fullNameRequired: 'Full name is required',
         emailRequired: 'Email address is required',
         emailInvalid: 'Please enter a valid email address',
+        phoneRequired: 'Phone number is required',
+        phoneInvalid: 'Please enter a valid phone number',
         messageRequired: 'Message is required',
         messageTooShort: 'Message must be at least 10 characters long',
       },
@@ -145,8 +146,8 @@ export const translations = {
     portfolio: {
       title: 'Our Portfolio',
       subtitle: 'Explore our latest projects and see how we\'ve helped businesses transform their digital presence',
-  viewProject: 'View Project',
-  sourceCode: 'Source Code',
+      viewProject: 'View Project',
+      sourceCode: 'Source Code',
       technologies: 'Technologies Used',
       viewAll: 'View All Projects',
       categories: {
@@ -190,7 +191,6 @@ export const translations = {
   },
   
   ar: {
-    
     nav: {
       home: 'الرئيسية',
       services: 'الخدمات',
@@ -221,7 +221,7 @@ export const translations = {
       },
       webApp: {
         title: 'تطوير تطبيقات الويب',
-        description: 'تطبيق��ت ويب قابلة للتوسع وعالية الأداء مصممة لتبسيط عمليات عملك وتعزيز تفاعل المستخدمين.',
+        description: 'تطبيقات ويب قابلة للتوسع وعالية الأداء مصممة لتبسيط عمليات عملك وتعزيز تفاعل المستخدمين.',
       },
       uiUx: {
         title: 'تصميم واجهة المستخدم وتجربة المستخدم',
@@ -245,7 +245,7 @@ export const translations = {
       },
       clientFocused: {
         title: 'نهج يركز على العميل',
-        description: 'نج��حك هو أولويتنا. نستمع ونفهم ونقدم',
+        description: 'نجاحك هو أولويتنا. نستمع ونفهم ونقدم',
       },
       innovation: {
         title: 'تقنية متطورة',
@@ -295,6 +295,8 @@ export const translations = {
         fullNamePlaceholder: 'اسمك الكامل',
         email: 'عنوان البريد الإلكتروني',
         emailPlaceholder: 'your.email@example.com',
+        phone: 'رقم الهاتف',
+        phonePlaceholder: 'أدخل رقم هاتفك',
         message: 'الرسالة/الطلب',
         messagePlaceholder: 'أخبرنا عن مشروعك...',
         submit: 'إرسال الطلب',
@@ -304,8 +306,8 @@ export const translations = {
         sendAnother: 'إرسال رسالة أخرى',
       },
       info: {
-        email: 'info@synerycode.com',
-        phone: '+1 (555) 123-4567',
+        email: 'info@synerycode.com / support@synerycode.com',
+        phone: '+963 955 009595',
         address: 'فريق عن بُعد',
         emailLabel: 'البريد الإلكتروني',
         phoneLabel: 'الهاتف',
@@ -318,6 +320,8 @@ export const translations = {
         fullNameRequired: 'الاسم الكامل مطلوب',
         emailRequired: 'البريد الإلكتروني مطلوب',
         emailInvalid: 'الرجاء إدخال عنوان بريد إلكتروني صالح',
+        phoneRequired: 'رقم الهاتف مطلوب',
+        phoneInvalid: 'الرجاء إدخال رقم هاتف صحيح',
         messageRequired: 'الرسالة مطلوبة',
         messageTooShort: 'يجب أن تكون الرسالة 10 أحرف على الأقل',
       },
@@ -332,9 +336,9 @@ export const translations = {
     
     portfolio: {
       title: 'معرض أعمالنا',
-      subtitle: 'استكشف أحدث مشاريعن�� وشاهد كيف ساعدنا الشركات في تحويل حضورها الرقمي',
-  viewProject: 'عرض المشروع',
-  sourceCode: 'الكود المصدري',
+      subtitle: 'استكشف أحدث مشاريعنا وشاهد كيف ساعدنا الشركات في تحويل حضورها الرقمي',
+      viewProject: 'عرض المشروع',
+      sourceCode: 'الكود المصدري',
       technologies: 'التقنيات المستخدمة',
       viewAll: 'عرض جميع المشاريع',
       categories: {
@@ -379,9 +383,7 @@ export const translations = {
 };
 
 export type TranslationKey = keyof typeof translations.en;
-
 export type Locale = keyof typeof translations;
-
 
 export function translate(key: string, locale: Locale = 'en') {
   const keys = key.split('.');
