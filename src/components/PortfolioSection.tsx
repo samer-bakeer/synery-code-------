@@ -46,7 +46,7 @@ export function PortfolioSection({ onBack }: PortfolioSectionProps) {
       id: '2',
       title: 'HealthTracker Mobile App',
       description: 'Cross-platform mobile application for health monitoring with real-time data synchronization.',
-      category: 'web',
+      category: 'ecommerce',
       technologies: ['React Native', 'Firebase', 'Redux', 'TypeScript'],
       image: 'https://images.unsplash.com/photo-1633613287441-3f72304088ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2JpbGUlMjBhcHAlMjBoZWFsdGglMjBmaXRuZXNzJTIwdHJhY2tlcnxlbnwxfHx8fDE3NTk2NjU4ODN8MA&ixlib=rb-4.1.0&q=80&w=1080',
       liveDemo: 'https://example.com',
